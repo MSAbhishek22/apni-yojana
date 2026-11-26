@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apni Yojana — Sarkari yojana, apni bhasha me | Pixelcraft 2026 · DS-02</title>
+<meta name="description" content="Apni Yojana — a Hindi-first government-scheme finder. Design concept for Pixelcraft 2026, brief DS-02: Government schemes in your language.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF2DF;
+    --paper-2:#FFF9EC;
+    --ink:#2B1D0E;
+    --ink-soft:#5C4A2E;
+    --green:#14713C;
+    --green-dark:#0C4F27;
+    --green-soft:#E1F1E2;
+    --marigold:#D97406;
+    --marigold-soft:#FDEBC6;
+    --card:#FFFDF7;
+    --line:#EAD9B8;
+    --red:#B3372B;
+    --shadow:0 24px 60px rgba(74,48,8,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hind',system-ui,sans-serif;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, #F7DFae 0%, rgba(247,223,174,0) 60%),
+      radial-gradient(900px 600px at -10% 110%, #DDEBCB 0%, rgba(221,235,203,0) 55%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid var(--marigold);outline-offset:2px;border-radius:8px;
+  }
+
+  /* ---------- showcase shell ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+  .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:14px;background:var(--green);color:#FFF6DF;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;
+    box-shadow:0 6px 16px rgba(20,113,60,.35);
+  }
+  .brand-name{font-size:24px;font-weight:700;line-height:1.05}
+  .brand-tag{font-size:15px;color:var(--ink-soft);line-height:1.1}
+  .event-chip{
+    border:2px solid var(--line);background:var(--card);border-radius:999px;
+    padding:8px 16px;font-size:15px;font-weight:600;color:var(--ink-soft);
+  }
+  .event-chip b{color:var(--green-dark)}
+  .problem-line{
+    font-size:clamp(22px,3.4vw,34px);font-weight:700;line-height:1.3;max-width:820px;margin:22px 0 4px;
+  }
+  .problem-line .hl{color:var(--green-dark);background:linear-gradient(transparent 62%, #F5D9A0 62%)}
+  .problem-sub{font-size:17px;color:var(--ink-soft);max-width:720px;line-height:1.55}
+
+  .stage{display:grid;grid-template-columns:minmax(300px,420px) auto;gap:44px;align-items:start;margin-top:30px}
+  @media (max-width:900px){.stage{grid-template-columns:1fr;justify-items:center}}
+
+  .panel{width:100%}
+  .step-kicker{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--marigold)}
+  .panel h2{font-size:30px;line-height:1.25;margin:6px 0 8px}
+  .panel p{font-size:17px;line-height:1.6;color:var(--ink-soft)}
+  .panel ul{margin:14px 0 0 20px;font-size:16.5px;line-height:1.65;color:var(--ink-soft)}
+  .panel ul b{color:var(--ink)}
+  .screen-list{display:flex;flex-direction:column;gap:8px;margin:22px 0}
+  .screen-list button{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:var(--card);border:2px solid var(--line);border-radius:14px;
+    padding:11px 14px;font-size:16.5px;font-weight:600;color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .screen-list button .num{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--green-soft);
+    color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;
+  }
+  .screen-list button[aria-current="true"]{border-color:var(--green);background:#F2F8EC}
+  .screen-list button[aria-current="true"] .num{background:var(--green);color:#fff}
+  .navrow{display:flex;gap:10px;align-items:center}
+  .navbtn{
+    min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--green);
+    background:var(--green);color:#fff;font-size:17px;font-weight:700;
+  }
+  .navbtn.ghost{background:transparent;color:var(--green-dark)}
+  .navbtn:disabled{opacity:.35;cursor:default}
+  .case-link{
+    display:inline-block;margin-top:22px;font-size:16.5px;font-weight:700;color:var(--green-dark);
+    text-decoration:none;border-bottom:3px solid var(--marigold-soft);
+  }
+  .case-link:hover{border-bottom-color:var(--marigold)}
+  .foot-note{margin-top:38px;font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:760px}
+
+  /* ---------- phone ---------- */
+  .phone{
+    width:375px;max-width:94vw;height:780px;max-height:86vh;
+    background:#1E1305;border-radius:46px;padding:11px;
+    box-shadow:var(--shadow);
+  }
+  .phone-in{
+    background:#FFF9EC;border-radius:36px;height:100%;overflow:hidden;
+    display:flex;flex-direction:column;position:relative;
+  }
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 22px 4px;font-size:13.5px;font-weight:600;color:var(--ink-soft);flex:0 0 auto;
+  }
+  .statusbar .sicons{display:flex;gap:6px;align-items:center}
+  .viewport{flex:1 1 auto;position:relative;overflow:hidden}
+  .screen{
+    position:absolute;inset:0;overflow-y:auto;padding:14px 18px 20px;display:none;
+    scrollbar-width:thin;
+  }
+  .screen.active{display:block}
+  .screen.fade{animation:fadein .22s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .tabbar{
+    flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:2px solid var(--line);background:#FFFDF7;padding:6px 4px 10px;
+  }
+  .tabbar button{
+    background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:13.5px;font-weight:600;color:var(--ink-soft);padding:6px 0 2px;border-radius:12px;min-height:52px;justify-content:center;
+  }
+  .tabbar button svg{width:24px;height:24px}
+  .tabbar button[aria-current="true"]{color:var(--green-dark)}
+  .tabbar button[aria-current="true"] svg{stroke:var(--green-dark)}
+
+  /* ---------- app components ---------- */
+  .app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .app-logo{font-size:21px;font-weight:700;color:var(--green-dark)}
+  .app-logo span{color:var(--marigold)}
+  .lang-toggle{display:flex;border:2px solid var(--green);border-radius:999px;overflow:hidden;flex:0 0 auto}
+  .lang-toggle button{
+    border:none;background:#fff;padding:7px 13px;font-size:15px;font-weight:700;color:var(--green-dark);min-height:38px;
+  }
+  .lang-toggle button.on{background:var(--green);color:#fff}
+  .greet{font-size:26px;font-weight:700;line-height:1.3;margin:8px 0 2px}
+  .greet-sub{font-size:17px;color:var(--ink-soft);line-height:1.5;margin-bottom:14px}
+
+  .searchbox{
+    display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--green);
+    border-radius:18px;padding:6px 6px 6px 14px;min-height:62px;
+  }
+  .searchbox svg{flex:0 0 auto}
+  .searchbox input{
+    flex:1;border:none;outline:none;font-family:inherit;font-size:18px;background:transparent;color:var(--ink);min-width:0;
+  }
+  .searchbox input::placeholder{color:#9A7F52}
+  .mic-btn{
+    flex:0 0 auto;width:50px;height:50px;border-radius:14px;border:none;background:var(--marigold);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .voice-panel{
+    display:none;margin-top:10px;background:var(--marigold-soft);border:2px dashed #E3B96A;
+    border-radius:16px;padding:12px 14px;
+  }
+  .voice-panel.open{display:block}
+  .voice-panel p{font-size:15.5px;font-weight:600;margin-bottom:8px}
+  .voice-panel .vchip{
+    display:block;width:100%;text-align:left;background:#fff;border:2px solid #E3B96A;border-radius:12px;
+    padding:10px 12px;font-size:16.5px;font-weight:600;margin-top:6px;min-height:48px;
+  }
+
+  .sec-title{font-size:19px;font-weight:700;margin:20px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;
+    font-size:17px;font-weight:600;min-height:50px;color:var(--ink);
+  }
+  .chip:active,.chip.sel{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+
+  .big-card{
+    margin-top:18px;background:var(--green);color:#fff;border-radius:20px;padding:18px;
+    display:block;width:100%;text-align:left;border:none;
+  }
+  .big-card .bc-t{font-size:21px;font-weight:700;line-height:1.35}
+  .big-card .bc-s{font-size:16px;opacity:.92;margin-top:3px;line-height:1.45}
+  .mini-cards{display:flex;flex-direction:column;gap:10px}
+
+  .scheme-card{
+    display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);
+    border-radius:18px;padding:15px 16px;
+  }
+  .scheme-card .sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .scheme-card .sc-name{font-size:20px;font-weight:700;line-height:1.3}
+  .scheme-card .sc-benefit{font-size:16.5px;color:var(--ink-soft);line-height:1.5;margin-top:3px}
+  .scheme-card .sc-amount{font-size:22px;font-weight:700;color:var(--green-dark);margin-top:7px}
+  .scheme-card .sc-reason{font-size:15px;color:var(--green-dark);font-weight:600;margin-top:4px}
+  .tag{
+    flex:0 0 auto;font-size:13.5px;font-weight:700;border-radius:999px;padding:5px 11px;line-height:1.2;text-align:center;
+  }
+  .tag.right{background:var(--green-soft);color:var(--green-dark)}
+  .tag.maybe{background:var(--marigold-soft);color:#8A5200}
+
+  .back-btn{
+    background:none;border:none;display:inline-flex;align-items:center;gap:6px;
+    font-size:17px;font-weight:700;color:var(--green-dark);padding:8px 4px;min-height:44px;
+  }
+  .scr-head{font-size:23px;font-weight:700;line-height:1.3;margin:2px 0 4px}
+  .scr-sub{font-size:16px;color:var(--ink-soft);line-height:1.5;margin-bottom:12px}
+  .filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+  .filter-row::-webkit-scrollbar{display:none}
+  .filter-row .chip{flex:0 0 auto;min-height:46px;font-size:16px;padding:8px 15px}
+  .empty-box{
+    display:none;background:#fff;border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;
+  }
+  .empty-box.show{display:block}
+  .empty-box p{font-size:17px;line-height:1.55;margin-bottom:12px}
+
+  .detail-block{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+  .detail-block h3{font-size:18.5px;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .detail-block h3 svg{flex:0 0 auto}
+  .detail-block p,.detail-block li{font-size:17px;line-height:1.6;color:#3D2C14}
+  .detail-block ul{margin-left:20px}
+  .cta-btn{
+    display:block;width:100%;min-height:58px;border:none;border-radius:16px;background:var(--green);
+    color:#fff;font-size:19px;font-weight:700;margin-top:14px;padding:10px;
+  }
+  .cta-btn.alt{background:#fff;color:var(--green-dark);border:2.5px solid var(--green)}
+  .fine-note{font-size:14px;color:var(--ink-soft);line-height:1.55;margin-top:14px;background:#FBF1D8;border-radius:12px;padding:10px 12px}
+
+  .q-progress{display:flex;gap:7px;margin:6px 0 16px}
+  .q-progress i{flex:1;height:9px;border-radius:99px;background:#EBDCBB}
+  .q-progress i.done{background:var(--green)}
+  .q-text{font-size:23px;font-weight:700;line-height:1.4;margin-bottom:14px}
+  .q-opt{
+    display:block;width:100%;text-align:left;background:#fff;border:2.5px solid var(--line);
+    border-radius:16px;padding:15px 16px;font-size:19px;font-weight:600;margin-bottom:10px;min-height:60px;
+  }
+  .q-opt:active{border-color:var(--green);background:var(--green-soft)}
+  .q-step-label{font-size:15px;font-weight:700;color:var(--marigold);letter-spacing:.06em}
+
+  .doc-item{
+    display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);
+    border-radius:16px;padding:13px 14px;margin-bottom:9px;width:100%;text-align:left;
+  }
+  .doc-item .box{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:2.5px solid var(--green);
+    display:flex;align-items:center;justify-content:center;margin-top:1px;background:#fff;
+  }
+  .doc-item .box svg{opacity:0}
+  .doc-item.done{border-color:var(--green);background:#F2F8EC}
+  .doc-item.done .box{background:var(--green)}
+  .doc-item.done .box svg{opacity:1}
+  .doc-item .d-name{font-size:18px;font-weight:600;line-height:1.4}
+  .doc-item .d-hint{font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+  .prog-wrap{background:#EBDCBB;border-radius:99px;height:16px;overflow:hidden;margin:8px 0 6px}
+  .prog-bar{height:100%;background:var(--green);border-radius:99px;width:0%;transition:width .25s ease}
+  .prog-text{font-size:16.5px;font-weight:700}
+  .steps{margin:6px 0 0 4px;list-style:none}
+  .steps li{display:flex;gap:12px;margin-bottom:13px;font-size:17px;line-height:1.55}
+  .steps .n{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--marigold);color:#fff;
+    font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px;
+  }
+  .toast{
+    position:absolute;left:16px;right:16px;bottom:14px;background:var(--ink);color:#FFF3D6;
+    border-radius:14px;padding:13px 16px;font-size:16px;font-weight:600;line-height:1.45;
+    opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease;z-index:30;
+  }
+  .toast.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .screen.fade{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">य</div>
+      <div>
+        <div class="brand-name">Apni Yojana</div>
+        <div class="brand-tag">Sarkari yojana, apni bhasha me</div>
+      </div>
+    </div>
+    <div class="event-chip">Pixelcraft 2026 · Brief <b>DS-02</b> · Government schemes in your language</div>
+  </div>
+
+  <h1 class="problem-line">Scheme portals speak the government's language. <span class="hl">This app speaks the citizen's.</span></h1>
+  <p class="problem-sub">A Hindi-first redesign of the government-scheme finder — built for first-time smartphone users and elderly readers. Try it: every button in the phone works.</p>
+
+  <div class="stage">
+    <div class="panel">
+      <div class="step-kicker" id="stepKicker">Screen 1 of 5</div>
+      <h2 id="panelTitle">Home — search the way you speak</h2>
+      <p id="panelText">The first screen asks one thing, in Hindi, in big type: which scheme are you looking for? Type it, say it, or tap a category. English is one toggle away — Hindi is the default, not the translation.</p>
+      <ul id="panelPoints">
+        <li><b>Search box first,</b> forms later — no menu to learn.</li>
+        <li><b>Voice search</b> for users who can speak but not type.</li>
+        <li><b>Category chips</b> use people's words — Kisan, Mahila, Buzurg — not ministry names.</li>
+      </ul>
+
+      <div class="screen-list" role="list" aria-label="Screens">
+        <button type="button" data-goto="home" aria-current="true"><span class="num">1</span> Home — खोज से शुरुआत</button>
+        <button type="button" data-goto="list" aria-current="false"><span class="num">2</span> Scheme list — आपके लिए योजनाएँ</button>
+        <button type="button" data-goto="detail" aria-current="false"><span class="num">3</span> Scheme detail — Ayushman Bharat</button>
+        <button type="button" data-goto="checker" aria-current="false"><span class="num">4</span> Eligibility checker — 4 सवाल</button>
+        <button type="button" data-goto="docs" aria-current="false"><span class="num">5</span> Documents + apply steps</button>
+      </div>
+
+      <div class="navrow">
+        <button class="navbtn ghost" id="prevBtn" type="button">← Pichla</button>
+        <button class="navbtn" id="nextBtn" type="button">Agla →</button>
+      </div>
+
+      <a class="case-link" href="case-study.html">Read the 1-page case study →</a>
+    </div>
+
+    <div class="phone" aria-label="Phone preview of the Apni Yojana app">
+      <div class="phone-in">
+        <div class="statusbar">
+          <span id="clock">9:41</span>
+          <span class="sicons" aria-hidden="true">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#5C4A2E"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="20" height="11" rx="3" fill="none" stroke="#5C4A2E"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.5" fill="#14713C"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="#5C4A2E"/></svg>
+          </span>
+        </div>
+
+        <div class="viewport">
+
+          <!-- ===== SCREEN 1 · HOME ===== -->
+          <section class="screen active" id="scr-home" aria-label="Home screen">
+            <div class="app-head">
+              <div class="app-logo">अपनी <span>योजना</span></div>
+              <div class="lang-toggle" role="group" aria-label="Language / भाषा">
+                <button type="button" id="langHi" class="on">हिंदी</button>
+                <button type="button" id="langEn">English</button>
+              </div>
+            </div>
+            <div class="greet" data-hi="नमस्ते! 🙏" data-en="Namaste! 🙏">नमस्ते! 🙏</div>
+            <p class="greet-sub" data-hi="आज कौन सी योजना ढूंढनी है? लिखिए, बोलिए, या नीचे से चुनिए।" data-en="Which scheme are you looking for today? Type it, say it, or pick below.">आज कौन सी योजना ढूंढनी है? लिखिए, बोलिए, या नीचे से चुनिए।</p>
+
+            <div class="searchbox">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14713C" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input id="searchInput" type="search" data-hi-ph="अपनी योजना खोजें…" data-en-ph="Search your scheme…" placeholder="अपनी योजना खोजें…" aria-label="Search schemes">
+              <button class="mic-btn" id="micBtn" type="button" aria-label="Voice search / बोलकर खोजें">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+              </button>
+            </div>
+            <div class="voice-panel" id="voicePanel">
+              <p data-hi="बोलकर खोजें — कोई एक वाक्य चुनें:" data-en="Voice search — pick a spoken line:">बोलकर खोजें — कोई एक वाक्य चुनें:</p>
+              <button class="vchip" type="button" data-voice="किसान">🎙️ “मुझे किसान की योजना चाहिए”</button>
+              <button class="vchip" type="button" data-voice="इलाज">🎙️ “मुझे इलाज के लिए मदद चाहिए”</button>
+              <button class="vchip" type="button" data-voice="बेटी">🎙️ “बेटी की पढ़ाई के लिए योजना”</button>
+            </div>
+
+            <div class="sec-title" data-hi="किसके लिए योजना चाहिए?" data-en="Who is the scheme for?">किसके लिए योजना चाहिए?</div>
+            <div class="chips" id="homeChips">
+              <button class="chip" type="button" data-cat="kisan">🌾 किसान</button>
+              <button class="chip" type="button" data-cat="mahila">👩 महिला</button>
+              <button class="chip" type="button" data-cat="chhatra">🎓 छात्र</button>
+              <button class="chip" type="button" data-cat="buzurg">👴 बुजुर्ग</button>
+              <button class="chip" type="button" data-cat="vyapaari">🏪 व्यापारी</button>
+            </div>
+
+            <button class="big-card" type="button" data-goto="checker">
+              <div class="bc-t" data-hi="पता नहीं कौन सी योजना मिलेगी?" data-en="Not sure which scheme you can get?">पता नहीं कौन सी योजना मिलेगी?</div>
+              <div class="bc-s" data-hi="सिर्फ 4 आसान सवालों के जवाब दें — हम बता देंगे।" data-en="Answer just 4 easy questions — we will tell you.">सिर्फ 4 आसान सवालों के जवाब दें — हम बता देंगे।</div>
+            </button>
+
+            <div class="sec-title" data-hi="लोकप्रिय योजनाएँ" data-en="Popular schemes">लोकप्रिय योजनाएँ</div>
+            <div class="mini-cards" id="homePopular"></div>
+          </section>
+
+          <!-- ===== SCREEN 2 · LIST ===== -->
+          <section class="screen" id="scr-list" aria-label="Scheme list screen">
+            <button class="back-btn" type="button" data-goto="home">← <span data-hi="वापस" data-en="Back">वापस</span></button>
+            <div class="scr-head" id="listTitle" data-hi="आपके लिए योजनाएँ" data-en="Schemes for you">आपके लिए योजनाएँ</div>
+            <p class="scr-sub" id="listSub">7 योजनाएँ · हर योजना में साफ़ शब्दों में लिखा है कि क्या मिलेगा।</p>
+            <div class="filter-row" id="filterRow" role="group" aria-label="Filter by category">
+              <button class="chip sel" type="button" data-filter="all">सभी</button>
+              <button class="chip" type="button" data-filter="kisan">किसान</button>
+              <button class="chip" type="button" data-filter="mahila">महिला</button>
+              <button class="chip" type="button" data-filter="chhatra">छात्र</button>
+              <button class="chip" type="button" data-filter="buzurg">बुजुर्ग</button>
+              <button class="chip" type="button" data-filter="vyapaari">व्यापारी</button>
+              <button class="chip" type="button" data-filter="swasthya">स्वास्थ्य</button>
+            </div>
+            <div class="mini-cards" id="schemeList" style="margin-top:12px"></div>
+            <div class="empty-box" id="emptyBox">
+              <p data-hi="इस नाम की कोई योजना नहीं मिली। नाम बदलकर फिर कोशिश करें, या सारी योजनाएँ देखें।" data-en="No scheme found with that name. Try another word, or see all schemes.">इस नाम की कोई योजना नहीं मिली। नाम बदलकर फिर कोशिश करें, या सारी योजनाएँ देखें।</p>
+              <button class="cta-btn alt" type="button" id="showAllBtn" style="margin-top:0">सभी योजनाएँ देखें</button>
+            </div>
+          </section>
+
+          <!-- ===== SCREEN 3 · DETAIL ===== -->
+          <section class="screen" id="scr-detail" aria-label="Scheme detail screen">
+            <button class="back-btn" type="button" data-goto="list">← <span data-hi="सभी योजनाएँ" data-en="All schemes">सभी योजनाएँ</span></button>
+            <div class="sc-top" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+              <div class="scr-head" id="dName">आयुष्मान भारत</div>
+              <span class="tag right" id="dTag">आपके लिए सही</span>
+            </div>
+            <p class="scr-sub" id="dBenefit"></p>
+            <div class="detail-block">
+              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#14713C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-hi="क्या मिलेगा" data-en="What you get">क्या मिलेगा</span></h3>
+              <p id="dWhat"></p>
+            </div>
+            <div class="detail-block">
+              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#14713C" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-hi="कौन ले सकता है" data-en="Who can get it">कौन ले सकता है</span></h3>
+              <ul id="dWho"></ul>
+            </div>
+            <div class="detail-block">
+              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#14713C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9L19.5 7v14.5h-13.5z"/><path d="M14.5 2.5v5h5M9.5 12h6M9.5 16h6"/></svg><span data-hi="कौन से कागज़ चाहिए" data-en="Documents needed">कौन से कागज़ चाहिए</span></h3>
+              <ul id="dDocs"></ul>
+            </div>
+            <div class="detail-block">
+              <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#D97406" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-hi="आख़िरी तारीख़" data-en="Last date">आख़िरी तारीख़</span></h3>
+              <p id="dLast"></p>
+            </div>
+            <button class="cta-btn" type="button" id="dDocsBtn">कागज़ों की सूची बनाएँ →</button>
+            <button class="cta-btn alt" type="button" data-goto="checker">पहले पात्रता जांचें</button>
+            <p class="fine-note">यह एक डिज़ाइन नमूना है। योजना की जानकारी उदाहरण के तौर पर दी गई है — आवेदन से पहले सरकारी पोर्टल पर सही जानकारी ज़रूर जांचें।</p>
+          </section>
+
+          <!-- ===== SCREEN 4 · ELIGIBILITY CHECKER ===== -->
+          <section class="screen" id="scr-checker" aria-label="Eligibility checker screen">
+            <button class="back-btn" type="button" data-goto="home">← <span data-hi="वापस" data-en="Back">वापस</span></button>
+            <div id="quizBox">
+              <div class="scr-head" data-hi="पात्रता जांच" data-en="Eligibility check">पात्रता जांच</div>
+              <p class="scr-sub" data-hi="4 सवाल, बड़े बटन। कोई फॉर्म नहीं, कोई अंग्रेज़ी नहीं।" data-en="4 questions, big buttons. No forms, no jargon.">4 सवाल, बड़े बटन। कोई फॉर्म नहीं, कोई अंग्रेज़ी नहीं।</p>
+              <div class="q-step-label" id="qStep">सवाल 1 / 4</div>
+              <div class="q-progress" id="qProgress"><i class="done"></i><i></i><i></i><i></i></div>
+              <div class="q-text" id="qText">आपकी उम्र कितनी है?</div>
+              <div id="qOpts"></div>
+            </div>
+            <div id="quizResult" style="display:none">
+              <div class="scr-head" data-hi="आपके लिए ये योजनाएँ सही लगती हैं" data-en="These schemes look right for you">आपके लिए ये योजनाएँ सही लगती हैं</div>
+              <p class="scr-sub" id="resultSub"></p>
+              <div class="mini-cards" id="resultList"></div>
+              <p class="fine-note">यह शुरुआती जांच है। आख़िरी फ़ैसला सरकारी जांच के बाद ही होता है — हर योजना खोलकर कागज़ों की सूची देख लें।</p>
+              <button class="cta-btn alt" type="button" id="restartQuiz">फिर से जांचें</button>
+            </div>
+          </section>
+
+          <!-- ===== SCREEN 5 · DOCUMENTS + STEPS ===== -->
+          <section class="screen" id="scr-docs" aria-label="Documents checklist screen">
+            <button class="back-btn" type="button" data-goto="detail">← <span data-hi="योजना पर वापस" data-en="Back to scheme">योजना पर वापस</span></button>
+            <div class="scr-head" id="docTitle">कागज़ों की सूची</div>
+            <p class="scr-sub" data-hi="जो कागज़ तैयार हो जाए, उसे छूकर टिक करें।" data-en="Tap each document as you get it ready.">जो कागज़ तैयार हो जाए, उसे छूकर टिक करें।</p>
+            <div class="prog-text" id="progText">0 / 5 कागज़ तैयार</div>
+            <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+            <div id="docList" style="margin-top:12px"></div>
+            <div class="sec-title" data-hi="आवेदन कैसे करें" data-en="How to apply">आवेदन कैसे करें</div>
+            <ol class="steps" id="stepList"></ol>
+            <button class="cta-btn" type="button" id="docsDoneBtn">ठीक है, समझ गया</button>
+          </section>
+
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+
+        <nav class="tabbar" aria-label="App navigation">
+          <button type="button" data-goto="home" aria-current="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5C4A2E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 3.5L20.5 11M5.5 9.5V20.5h13V9.5"/></svg>
+            <span data-hi="होम" data-en="Home">होम</span>
+          </button>
+          <button type="button" data-goto="list" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5C4A2E" stroke-width="2.1" stroke-linecap="round"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.4" fill="#5C4A2E"/><circle cx="4" cy="12" r="1.4" fill="#5C4A2E"/><circle cx="4" cy="18" r="1.4" fill="#5C4A2E"/></svg>
+            <span data-hi="योजनाएँ" data-en="Schemes">योजनाएँ</span>
+          </button>
+          <button type="button" data-goto="checker" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5C4A2E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>
+            <span data-hi="पात्रता" data-en="Eligibility">पात्रता</span>
+          </button>
+          <button type="button" data-goto="docs" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5C4A2E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9L19.5 7v14.5h-13.5z"/><path d="M14.5 2.5v5h5"/></svg>
+            <span data-hi="कागज़" data-en="Documents">कागज़</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot-note">Apni Yojana is a design concept made for Pixelcraft 2026 (brief DS-02). Scheme names are real public schemes; benefits, dates and document lists shown in the phone are example content for the design, written in plain words — not official figures. Case study: <a href="case-study.html" style="color:var(--green-dark);font-weight:700">case-study.html</a></p>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- data (example content for a design concept) ---------------- */
+const SCHEMES = [
+  { id:'ayushman', name:'आयुष्मान भारत', cats:['swasthya','buzurg'], match:'right',
+    benefit:'परिवार के इलाज के लिए साल में ₹5 लाख तक मुफ्त', amount:'₹5 लाख / साल',
+    what:'किसी भी सरकारी या सूचीबद्ध निजी अस्पताल में एक साल में ₹5 लाख तक का इलाज मुफ्त मिलता है। आयुष्मान कार्ड दिखाकर इलाज होता है — पैसे नहीं देने पड़ते।',
+    who:['परिवार की सालाना आय करीब ₹2.5 लाख से कम हो','परिवार का नाम राशन कार्ड या जनगणना सूची में हो','परिवार का कोई सदस्य सरकारी नौकरी में या आयकर देने वाला न हो'],
+    docs:['आधार कार्ड','राशन कार्ड','आय प्रमाण पत्र','बैंक खाता पासबुक','मोबाइल नंबर'],
+    last:'यह योजना पूरे साल खुली रहती है — आवेदन कभी भी किया जा सकता है।',
+    steps:['नज़दीकी जन सेवा केंद्र (CSC) या सरकारी अस्पताल जाएँ','कागज़ दिखाएँ और आयुष्मान कार्ड बनवाएँ','आवेदन नंबर संभालकर रखें','कार्ड बनते ही किसी भी सूचीबद्ध अस्पताल में इलाज करवाएँ'],
+    keywords:['इलाज','स्वास्थ्य','अस्पताल','बीमार','दवाई','ayushman','health','hospital'] },
+  { id:'pmkisan', name:'पीएम-किसान', cats:['kisan'], match:'right',
+    benefit:'किसान परिवार को हर साल ₹6,000, सीधे बैंक खाते में', amount:'₹6,000 / साल',
+    what:'हर किसान परिवार को साल में ₹6,000 मिलते हैं — तीन बार, हर बार ₹2,000, सीधे बैंक खाते में। बीज, खाद या घर के काम में लगा सकते हैं।',
+    who:['परिवार के नाम खेती की ज़मीन हो','आधार कार्ड बैंक खाते से जुड़ा हो','आयकर देने वाले और सरकारी नौकरी वाले परिवार शामिल नहीं हैं'],
+    docs:['आधार कार्ड','ज़मीन के कागज़ (खतौनी)','बैंक खाता पासबुक','मोबाइल नंबर'],
+    last:'आवेदन पूरे साल खुला है। किश्तें साल में तीन बार आती हैं।',
+    steps:['जन सेवा केंद्र जाएँ या pmkisan.gov.in खोलें','कागज़ दिखाकर नाम दर्ज करवाएँ','e-KYC पूरी करें','पहली किश्त सीधे खाते में आएगी'],
+    keywords:['किसान','kisan','खेती','फसल','बीज','खाद','farmer'] },
+  { id:'awas', name:'पीएम आवास योजना', cats:['kisan','mahila'], match:'maybe',
+    benefit:'पक्का घर बनाने के लिए किस्तों में मदद', amount:'₹1.20 लाख तक',
+    what:'जिन परिवारों के पास पक्का घर नहीं है, उन्हें घर बनाने के लिए किस्तों में ₹1.20 लाख तक की मदद मिलती है। पैसा सीधे बैंक खाते में आता है।',
+    who:['परिवार के पास पक्का घर न हो','नाम गाँव की सूची में हो','पहले किसी आवास योजना का लाभ न लिया हो'],
+    docs:['आधार कार्ड','राशन कार्ड','बैंक खाता पासबुक','मनरेगा जॉब कार्ड','घर की ज़मीन के कागज़'],
+    last:'गाँव की सूची हर साल बनती है — पंचायत से अपना नाम जांचें।',
+    steps:['ग्राम पंचायत में सूची में अपना नाम जांचें','कागज़ पंचायत या ब्लॉक कार्यालय में जमा करें','मंज़ूरी के बाद पहली किश्त खाते में आएगी','घर बनते ही अगली किश्त मिलती है'],
+    keywords:['घर','मकान','आवास','house','home'] },
+  { id:'sukanya', name:'सुकन्या समृद्धि योजना', cats:['mahila'], match:'right',
+    benefit:'बेटी के नाम खाता — पढ़ाई और भविष्य के लिए बचत', amount:'ब्याज के साथ बचत',
+    what:'10 साल से छोटी बेटी के नाम बैंक या डाकघर में खाता खुलता है। हर साल थोड़ी बचत डालते रहें — बेटी के बड़े होने पर पढ़ाई और शादी के लिए पैसा मिलता है।',
+    who:['बेटी की उम्र 10 साल से कम हो','एक बेटी के नाम एक ही खाता खुलेगा','साल में कम से कम ₹250 डालना होता है'],
+    docs:['बेटी का जन्म प्रमाण पत्र','माता-पिता का आधार कार्ड','पासपोर्ट फोटो','बैंक या डाकघर का फॉर्म'],
+    last:'खाता बेटी के 10 साल की होने से पहले कभी भी खुलवा सकते हैं।',
+    steps:['नज़दीकी डाकघर या बैंक जाएँ','फॉर्म भरें और कागज़ जमा करें','पहली रकम (कम से कम ₹250) जमा करें','पासबुक संभालकर रखें'],
+    keywords:['बेटी','लड़की','शादी','बचत','daughter','girl'] },
+  { id:'mudra', name:'पीएम मुद्रा योजना', cats:['vyapaari','mahila'], match:'maybe',
+    benefit:'छोटा कारोबार शुरू करने या बढ़ाने के लिए कर्ज़', amount:'₹10 लाख तक कर्ज़',
+    what:'दुकान, ठेला, सिलाई या कोई छोटा काम शुरू करने के लिए बैंक से ₹10 लाख तक का कर्ज़ मिल सकता है। छोटी रकम के लिए ज़मानत नहीं देनी पड़ती।',
+    who:['18 साल से ऊपर का कोई भी व्यक्ति','नया या चल रहा छोटा कारोबार हो','पहले किसी बैंक का कर्ज़ बकाया न हो'],
+    docs:['आधार कार्ड','पैन कार्ड','रहने का सबूत','कारोबार की योजना (एक पन्ने में)','बैंक खाता पासबुक'],
+    last:'आवेदन पूरे साल खुला है — किसी भी बैंक में जा सकते हैं।',
+    steps:['अपने बैंक में जाकर मुद्रा योजना का फॉर्म लें','कारोबार की योजना एक पन्ने में साधारण शब्दों में लिखें','कागज़ जमा करें और बैंक मैनेजर से बात करें','मंज़ूरी के बाद रकम खाते में आती है'],
+    keywords:['दुकान','कारोबार','व्यापार','कर्ज़','ठेला','सिलाई','loan','business'] },
+  { id:'pension', name:'वृद्धावस्था पेंशन', cats:['buzurg'], match:'right',
+    benefit:'60 साल से ऊपर के बुजुर्गों को हर महीने पेंशन', amount:'हर महीने पेंशन',
+    what:'जिन बुजुर्गों की आमदनी का कोई सहारा नहीं है, उन्हें हर महीने पेंशन मिलती है — सीधे बैंक या डाकघर खाते में। रकम राज्य के हिसाब से अलग होती है।',
+    who:['उम्र 60 साल या उससे ऊपर हो','परिवार की आमदनी बहुत कम हो','किसी और सरकारी पेंशन का लाभ न मिल रहा हो'],
+    docs:['आधार कार्ड','उम्र का सबूत','आय प्रमाण पत्र','बैंक या डाकघर खाता','पासपोर्ट फोटो'],
+    last:'आवेदन पूरे साल खुला है — पंचायत या ब्लॉक कार्यालय से करें।',
+    steps:['पंचायत या ब्लॉक कार्यालय से फॉर्म लें','कागज़ लगाकर फॉर्म जमा करें','जांच के बाद नाम सूची में आता है','पेंशन हर महीने खाते में आएगी'],
+    keywords:['बुजुर्ग','पेंशन','वृद्ध','pension','उम्र'] },
+  { id:'chhatravritti', name:'राष्ट्रीय छात्रवृत्ति', cats:['chhatra'], match:'right',
+    benefit:'पढ़ने वाले बच्चों को हर साल पढ़ाई के लिए मदद', amount:'हर साल मदद',
+    what:'स्कूल और कॉलेज में पढ़ने वाले बच्चों को फीस और किताबों के लिए हर साल पैसे मिलते हैं। रकम क्लास और राज्य के हिसाब से तय होती है।',
+    who:['बच्चा किसी मान्यता प्राप्त स्कूल या कॉलेज में पढ़ता हो','परिवार की सालाना आय तय सीमा के अंदर हो','पिछली क्लास में पास हो'],
+    docs:['आधार कार्ड','पिछली क्लास की मार्कशीट','आय प्रमाण पत्र','बैंक खाता पासबुक','स्कूल का बोनाफ़ाइड प्रमाण पत्र'],
+    last:'हर साल पढ़ाई के सत्र की शुरुआत में आवेदन खुलता है — स्कूल से तारीख़ पूछें।',
+    steps:['स्कूल से जानकारी लें या scholarships.gov.in खोलें','फॉर्म भरें और कागज़ जमा करें','स्कूल से फॉर्म सत्यापित करवाएँ','रकम सीधे बच्चे के खाते में आती है'],
+    keywords:['छात्र','पढ़ाई','स्कूल','कॉलेज','बच्चा','student','scholarship'] },
+];
+const byId = id => SCHEMES.find(s => s.id === id);
+const CAT_LABELS = { kisan:'किसान', mahila:'महिला', chhatra:'छात्र', buzurg:'बुजुर्ग', vyapaari:'व्यापारी', swasthya:'स्वास्थ्य' };
+const DOC_HINTS = {
+  'आधार कार्ड':'पूरे परिवार के आधार की एक-एक कॉपी','राशन कार्ड':'नया या पुराना — दोनों चलेंगे',
+  'आय प्रमाण पत्र':'तहसील या पंचायत से बनता है','बैंक खाता पासबुक':'पहले पन्ने की कॉपी',
+  'मोबाइल नंबर':'वही नंबर जो रोज़ इस्तेमाल होता है','ज़मीन के कागज़ (खतौनी)':'तहसील से या ऑनलाइन मिल जाती है',
+  'मनरेगा जॉब कार्ड':'न हो तो पंचायत से बनवाएँ','घर की ज़मीन के कागज़':'जिस ज़मीन पर घर बनेगा, उसके कागज़',
+  'बेटी का जन्म प्रमाण पत्र':'अस्पताल या नगर पालिका से मिलता है','माता-पिता का आधार कार्ड':'माँ या पिता — किसी एक का',
+  'पासपोर्ट फोटो':'हाल की 2 फोटो','बैंक या डाकघर का फॉर्म':'वहीं से मुफ़्त मिलता है',
+  'पैन कार्ड':'न हो तो बैंक से बनवाने का तरीका पूछें','रहने का सबूत':'बिजली का बिल भी चलता है',
+  'कारोबार की योजना (एक पन्ने में)':'क्या काम है, कितना खर्च आएगा — साधारण शब्दों में',
+  'उम्र का सबूत':'आधार कार्ड भी चलता है','बैंक या डाकघर खाता':'जिस खाते में पेंशन आनी है',
+  'पिछली क्लास की मार्कशीट':'स्कूल से मिल जाती है','स्कूल का बोनाफ़ाइड प्रमाण पत्र':'स्कूल के दफ़्तर से मिलता है'
+};
+
+/* ---------------- state ---------------- */
+let currentScreen = 'home';
+let currentScheme = 'ayushman';
+const docChecks = {}; // schemeId -> Set of doc indexes
+const ORDER = ['home','list','detail','checker','docs'];
+const TAB_FOR = { home:'home', list:'list', detail:'list', checker:'checker', docs:'docs' };
+
+/* ---------------- showcase panel copy ---------------- */
+const PANEL = {
+  home:{ k:'Screen 1 of 5', t:'Home — search the way you speak',
+    p:'The first screen asks one thing, in Hindi, in big type: which scheme are you looking for? Type it, say it, or tap a category. English is one toggle away — Hindi is the default, not the translation.',
+    pts:['<b>Search box first,</b> forms later — no menu to learn.','<b>Voice search</b> for users who can speak but not type.','<b>Category chips</b> use people\u2019s words — Kisan, Mahila, Buzurg — not ministry names.'] },
+  list:{ k:'Screen 2 of 5', t:'Scheme list — one question per card',
+    p:'Every card answers the only question the user has: what will I get? The benefit is one plain line, the money is in big type, and the match tag is a sentence — “आपके लिए सही” — not just a colour.',
+    pts:['<b>Benefit first,</b> scheme name second-guessed by nobody.','<b>Filter chips</b> re-sort the list instantly.','<b>Tap any card</b> to open its full detail.'] },
+  detail:{ k:'Screen 3 of 5', t:'Scheme detail — four questions, one screen',
+    p:'A scheme page usually means a PDF and a dictionary. Here the whole scheme fits one screen, in four headed blocks: what you get, who can get it, which documents, and the last date. No word needs a second word to explain it.',
+    pts:['<b>One fact per line</b> — nothing hides inside a paragraph.','<b>Documents are listed here,</b> then turned into a checklist on the next screen.','<b>An honest note</b> at the bottom: this is example content, check the official portal.'] },
+  checker:{ k:'Screen 4 of 5', t:'Eligibility checker — answers before forms',
+    p:'Four questions — age, income, state, work — each on its own screen with big tap targets. The result does not just say yes; it says why each scheme matched, in one line.',
+    pts:['<b>One question at a time</b> — nothing to scroll, nothing to skip.','<b>Results carry reasons,</b> so a “no” is never a mystery.','<b>Try it:</b> answer as a 65-year-old farmer and watch the list change.'] },
+  docs:{ k:'Screen 5 of 5', t:'Documents + steps — a checklist, not a paragraph',
+    p:'Most applications die at the document stage. So the documents become a checklist the user ticks off one by one, with a progress bar, followed by the apply steps in the order they actually happen.',
+    pts:['<b>Tap to tick</b> — progress is always visible.','<b>Every document has a hint</b> — where to get it if you don\u2019t have it.','<b>Steps are numbered</b> in real-world order: go, show, keep the number, done.'] },
+};
+
+/* ---------------- rendering ---------------- */
+function tagHTML(s, reason){
+  const cls = s.match === 'right' ? 'right' : 'maybe';
+  const txt = s.match === 'right' ? '✓ आपके लिए सही' : 'शायद आपके लिए';
+  return `<span class="tag ${cls}">${txt}</span>`;
+}
+function cardHTML(s, reason){
+  return `<button class="scheme-card" type="button" data-scheme="${s.id}">
+    <span class="sc-top"><span class="sc-name">${s.name}</span>${tagHTML(s)}</span>
+    <span class="sc-benefit" style="display:block">${s.benefit}</span>
+    ${reason ? `<span class="sc-reason" style="display:block">${reason}</span>` : ''}
+    <span class="sc-amount" style="display:block">${s.amount}</span>
+  </button>`;
+}
+function renderHomePopular(){
+  $('#homePopular').innerHTML = ['ayushman','pmkisan','sukanya'].map(id => cardHTML(byId(id))).join('');
+}
+function renderList(list, subText){
+  $('#schemeList').innerHTML = list.map(s => cardHTML(s)).join('');
+  $('#emptyBox').classList.toggle('show', list.length === 0);
+  $('#listSub').textContent = subText;
+  $('#schemeList').style.display = list.length ? 'flex' : 'none';
+}
+function setFilterChip(f){
+  $$('#filterRow .chip').forEach(c => c.classList.toggle('sel', c.dataset.filter === f));
+}
+function showCategory(cat){
+  const list = cat === 'all' ? SCHEMES : SCHEMES.filter(s => s.cats.includes(cat));
+  setFilterChip(cat);
+  renderList(list, cat === 'all'
+    ? `${SCHEMES.length} योजनाएँ · हर योजना में साफ़ शब्दों में लिखा है कि क्या मिलेगा।`
+    : `${CAT_LABELS[cat]} के लिए ${list.length} योजनाएँ मिलीं।`);
+}
+function doSearch(q){
+  q = (q || '').trim();
+  if(!q){ showToast('पहले योजना का नाम लिखें या नीचे से श्रेणी चुनें।'); return; }
+  const ql = q.toLowerCase();
+  const hits = SCHEMES.filter(s =>
+    s.name.includes(q) || s.benefit.includes(q) ||
+    s.keywords.some(k => k.toLowerCase().includes(ql) || ql.includes(k.toLowerCase())));
+  setFilterChip('__none');
+  renderList(hits, `“${q}” के लिए ${hits.length} योजनाएँ मिलीं।`);
+  go('list');
+}
+
+/* ---------------- detail + docs ---------------- */
+function populateDetail(id){
+  currentScheme = id;
+  const s = byId(id);
+  $('#dName').textContent = s.name;
+  const tag = $('#dTag');
+  tag.textContent = s.match === 'right' ? '✓ आपके लिए सही' : 'शायद आपके लिए';
+  tag.className = 'tag ' + (s.match === 'right' ? 'right' : 'maybe');
+  $('#dBenefit').textContent = s.benefit + ' · ' + s.amount;
+  $('#dWhat').textContent = s.what;
+  $('#dWho').innerHTML = s.who.map(w => `<li>${w}</li>`).join('');
+  $('#dDocs').innerHTML = s.docs.map(d => `<li>${d}</li>`).join('');
+  $('#dLast').textContent = s.last;
+}
+function openScheme(id){
+  populateDetail(id);
+  go('detail');
+}
+function populateDocs(id){
+  currentScheme = id || currentScheme;
+  const s = byId(currentScheme);
+  if(!docChecks[s.id]) docChecks[s.id] = new Set();
+  $('#docTitle').textContent = s.name + ' — कागज़ों की सूची';
+  $('#docList').innerHTML = s.docs.map((d, i) => `
+    <button class="doc-item ${docChecks[s.id].has(i) ? 'done' : ''}" type="button" data-doc="${i}" aria-pressed="${docChecks[s.id].has(i)}">
+      <span class="box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+      <span><span class="d-name">${d}</span><br><span class="d-hint">${DOC_HINTS[d] || 'असली कागज़ और एक कॉपी साथ रखें'}</span></span>
+    </button>`).join('');
+  $('#stepList').innerHTML = s.steps.map((st, i) => `<li><span class="n">${i + 1}</span><span>${st}</span></li>`).join('');
+  updateProgress();
+}
+function openDocs(id){
+  populateDocs(id);
+  go('docs');
+}
+function updateProgress(){
+  const s = byId(currentScheme);
+  const n = docChecks[s.id].size, total = s.docs.length;
+  $('#progText').textContent = n === total ? `सभी ${total} कागज़ तैयार हैं ✓` : `${n} / ${total} कागज़ तैयार`;
+  $('#progBar').style.width = Math.round(n / total * 100) + '%';
+}
+
+/* ---------------- navigation ---------------- */
+function go(id){
+  if(id === 'docs') populateDocs(currentScheme);
+  currentScreen = id;
+  $$('.screen').forEach(sc => sc.classList.remove('active', 'fade'));
+  const el = $('#scr-' + id);
+  el.classList.add('active');
+  if(!reducedMotion) el.classList.add('fade');
+  el.scrollTop = 0;
+  $$('.tabbar button').forEach(b => b.setAttribute('aria-current', String(b.dataset.goto === TAB_FOR[id])));
+  $$('.screen-list button').forEach(b => b.setAttribute('aria-current', String(b.dataset.goto === id)));
+  const P = PANEL[id];
+  $('#stepKicker').textContent = P.k;
+  $('#panelTitle').textContent = P.t;
+  $('#panelText').textContent = P.p;
+  $('#panelPoints').innerHTML = P.pts.map(x => `<li>${x}</li>`).join('');
+  const idx = ORDER.indexOf(id);
+  $('#prevBtn').disabled = idx === 0;
+  $('#nextBtn').disabled = idx === ORDER.length - 1;
+}
+let toastTimer = null;
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ---------------- quiz ---------------- */
+const QUESTIONS = [
+  { text:'आपकी उम्र कितनी है?', opts:['18 साल से कम','18 से 40 साल','41 से 60 साल','60 साल से ऊपर'] },
+  { text:'आपके परिवार की सालाना आय कितनी है?', opts:['₹1 लाख से कम','₹1 से 2.5 लाख','₹2.5 से 5 लाख','₹5 लाख से ऊपर'] },
+  { text:'आप किस राज्य में रहते हैं?', opts:['उत्तर प्रदेश','बिहार','मध्य प्रदेश','कोई और राज्य'] },
+  { text:'आप क्या काम करते हैं?', opts:['खेती-किसानी','छोटा व्यापार / दुकान','नौकरी','पढ़ाई','घर संभालती / संभालते हैं'] },
+];
+let answers = [];
+function renderQuestion(){
+  const i = answers.length;
+  $('#qStep').textContent = `सवाल ${i + 1} / 4`;
+  $$('#qProgress i').forEach((bar, j) => bar.classList.toggle('done', j <= i));
+  $('#qText').textContent = QUESTIONS[i].text;
+  $('#qOpts').innerHTML = QUESTIONS[i].opts.map((o, j) =>
+    `<button class="q-opt" type="button" data-answer="${j}">${o}</button>`).join('');
+}
+function matchReason(s, a){
+  switch(s.id){
+    case 'pension': return a[0] === 3 ? 'क्योंकि आपकी उम्र 60 साल से ऊपर है' : null;
+    case 'pmkisan': return a[3] === 0 ? 'क्योंकि आप खेती-किसानी करते हैं' : null;
+    case 'mudra': return a[3] === 1 ? 'क्योंकि आपका छोटा कारोबार है' : null;
+    case 'chhatravritti':
+      if(a[3] === 3) return 'क्योंकि आप पढ़ाई से जुड़े हैं';
+      if(a[0] === 0) return 'क्योंकि उम्र पढ़ाई की सीमा में है';
+      return null;
+    case 'ayushman': return a[1] <= 1 ? 'क्योंकि आपकी आय इस योजना की सीमा के अंदर है' : null;
+    case 'awas': return a[1] <= 1 ? 'क्योंकि आपकी आय इस योजना की सीमा के अंदर है' : null;
+    case 'sukanya': return a[1] <= 2 ? 'क्योंकि बेटी के नाम खाता खुल सकता है' : null;
+  }
+  return null;
+}
+function showResults(){
+  const matched = [];
+  SCHEMES.forEach(s => { const r = matchReason(s, answers); if(r) matched.push({ s, r }); });
+  $('#quizBox').style.display = 'none';
+  $('#quizResult').style.display = 'block';
+  if(matched.length){
+    $('#resultSub').textContent = `आपके जवाबों से ${matched.length} योजनाएँ मेल खाती हैं। किसी योजना को छूकर पूरी जानकारी देखें।`;
+    $('#resultList').innerHTML = matched.map(m => cardHTML(m.s, m.r)).join('');
+  } else {
+    $('#resultSub').textContent = 'आपके जवाबों से कोई योजना पक्की तौर पर नहीं मिली। पूरी सूची देख लें — कुछ योजनाएँ सबके लिए खुली हैं।';
+    $('#resultList').innerHTML = SCHEMES.map(s => cardHTML(s)).join('');
+  }
+  $('#scr-checker').scrollTop = 0;
+}
+function resetQuiz(){
+  answers = [];
+  $('#quizResult').style.display = 'none';
+  $('#quizBox').style.display = 'block';
+  renderQuestion();
+}
+
+/* ---------------- language toggle ---------------- */
+function setLang(lang){
+  $$('[data-hi]').forEach(el => { el.textContent = lang === 'hi' ? el.dataset.hi : el.dataset.en; });
+  const inp = $('#searchInput');
+  inp.placeholder = lang === 'hi' ? inp.dataset.hiPh : inp.dataset.enPh;
+  $('#langHi').classList.toggle('on', lang === 'hi');
+  $('#langEn').classList.toggle('on', lang === 'en');
+  document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', e => {
+  const gotoBtn = e.target.closest('[data-goto]');
+  if(gotoBtn){
+    const target = gotoBtn.dataset.goto;
+    if(target === 'docs'){ openDocs(currentScheme); }
+    else if(target === 'list'){ showCategory('all'); go('list'); }
+    else go(target);
+    return;
+  }
+  const card = e.target.closest('[data-scheme]');
+  if(card){ openScheme(card.dataset.scheme); return; }
+  const chip = e.target.closest('#homeChips [data-cat]');
+  if(chip){ showCategory(chip.dataset.cat); go('list'); return; }
+  const fchip = e.target.closest('#filterRow [data-filter]');
+  if(fchip){ showCategory(fchip.dataset.filter); return; }
+  const vchip = e.target.closest('[data-voice]');
+  if(vchip){ doSearch(vchip.dataset.voice); return; }
+  const ans = e.target.closest('[data-answer]');
+  if(ans){
+    answers.push(Number(ans.dataset.answer));
+    if(answers.length < QUESTIONS.length) renderQuestion(); else showResults();
+    return;
+  }
+  const doc = e.target.closest('[data-doc]');
+  if(doc){
+    const i = Number(doc.dataset.doc), set = docChecks[currentScheme];
+    set.has(i) ? set.delete(i) : set.add(i);
+    doc.classList.toggle('done', set.has(i));
+    doc.setAttribute('aria-pressed', String(set.has(i)));
+    updateProgress();
+    return;
+  }
+});
+$('#micBtn').addEventListener('click', () => $('#voicePanel').classList.toggle('open'));
+$('#searchInput').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); doSearch(e.target.value); } });
+$('#searchInput').addEventListener('search', e => doSearch(e.target.value));
+$('#showAllBtn').addEventListener('click', () => showCategory('all'));
+$('#dDocsBtn').addEventListener('click', () => openDocs(currentScheme));
+$('#docsDoneBtn').addEventListener('click', () => { showToast('बहुत बढ़िया! कागज़ तैयार रखें — आवेदन के समय यही काम आएँगे।'); go('home'); });
+$('#restartQuiz').addEventListener('click', resetQuiz);
+$('#langHi').addEventListener('click', () => setLang('hi'));
+$('#langEn').addEventListener('click', () => setLang('en'));
+$('#prevBtn').addEventListener('click', () => { const i = ORDER.indexOf(currentScreen); if(i > 0) go(ORDER[i - 1]); });
+$('#nextBtn').addEventListener('click', () => { const i = ORDER.indexOf(currentScreen); if(i < ORDER.length - 1) go(ORDER[i + 1]); });
+document.addEventListener('keydown', e => {
+  if(e.target.tagName === 'INPUT') return;
+  if(e.key === 'ArrowRight') $('#nextBtn').click();
+  if(e.key === 'ArrowLeft') $('#prevBtn').click();
+});
+
+/* ---------------- init ---------------- */
+function tickClock(){
+  const d = new Date();
+  $('#clock').textContent = d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
+}
+tickClock(); setInterval(tickClock, 30000);
+renderHomePopular();
+showCategory('all');
+renderQuestion();
+populateDetail('ayushman');
+populateDocs('ayushman');
+go('home');
+
+</script>
+</body>
+</html>

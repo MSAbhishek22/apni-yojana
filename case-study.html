@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apni Yojana — Case Study | Pixelcraft 2026 · DS-02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B1D0E; --soft:#5C4A2E; --green:#14713C; --green-dark:#0C4F27;
+    --marigold:#D97406; --line:#EAD9B8; --paper:#FFF9EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind',system-ui,sans-serif;background:#F1E7CF;color:var(--ink)}
+  .sheet{
+    max-width:820px;margin:26px auto;background:var(--paper);
+    padding:38px 44px 30px;border-radius:10px;box-shadow:0 14px 44px rgba(74,48,8,.22);
+  }
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--marigold)}
+  h1{font-size:34px;line-height:1.15;margin:5px 0 2px}
+  h1 .dev{color:var(--green-dark)}
+  .tagline{font-size:17px;color:var(--soft);margin-bottom:14px}
+  h2{font-size:16.5px;font-weight:700;color:var(--green-dark);margin:16px 0 5px;
+     border-bottom:2px solid var(--line);padding-bottom:3px}
+  p,li{font-size:14.8px;line-height:1.55}
+  p{margin-bottom:6px}
+  ol{margin:2px 0 0 20px}
+  ol li{margin-bottom:5px}
+  ol li b{color:var(--ink)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .honest{
+    margin-top:16px;background:#FBF1D8;border:2px solid var(--line);border-radius:10px;
+    padding:10px 14px;font-size:13.8px;line-height:1.55;
+  }
+  .foot{margin-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-size:13px;color:var(--soft);border-top:2px solid var(--line);padding-top:9px}
+  .foot b{color:var(--ink)}
+  a{color:var(--green-dark);font-weight:700}
+  .backlink{max-width:820px;margin:0 auto 20px;font-size:14.5px}
+  @page{size:A4;margin:9mm 11mm}
+  @media print{
+    body{background:#fff}
+    .sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:0}
+    .backlink{display:none}
+    .kicker{font-size:10.5px}
+    h1{font-size:24px;margin:3px 0 1px}
+    .tagline{font-size:13px;margin-bottom:5px}
+    p,li{font-size:10.9pt;line-height:1.35}
+    p{margin-bottom:4px}
+    ol li{margin-bottom:3px}
+    .honest{font-size:10.2pt;line-height:1.4;margin-top:7px;padding:7px 11px}
+    .foot{font-size:9.5pt;margin-top:7px;padding-top:6px}
+    h2{margin:8px 0 3px;font-size:13px;padding-bottom:2px}
+  }
+</style>
+</head>
+<body>
+<p class="backlink"><a href="index.html">← Back to the live screens</a></p>
+<main class="sheet">
+  <div class="kicker">Pixelcraft 2026 · Brief DS-02 — Government schemes in your language · Case study</div>
+  <h1>Apni Yojana <span class="dev">— अपनी योजना</span></h1>
+  <p class="tagline">Sarkari yojana, apni bhasha me. A Hindi-first redesign of the government-scheme finder.</p>
+
+  <h2>The problem</h2>
+  <p>India runs hundreds of welfare schemes, but the people they exist for often never reach them. The portals that list them are English-first: ministry names instead of people's words, long forms before any answer, and PDF circulars written in office language. A farmer looking for seed money has to know that the scheme is called "PM-KISAN" before the portal will help him find it. An elderly widow has to read a notification to learn that a pension exists. The information is public — it is just not readable by the people it is meant for. The design problem is not search. It is language, order, and trust: ask in the language you think in, get the answer before the form, and never meet a word you cannot understand.</p>
+
+  <h2>Who this is designed for</h2>
+  <p>First-time smartphone users, elderly readers, and people who read Hindi comfortably but English slowly — a farmer, a mother applying for her daughter, a small shopkeeper, a grandfather. They share three traits: they use a phone with a cracked screen in bright sunlight, they trust people more than portals, and they will abandon any screen that makes them feel stupid. Every decision below was tested against one question: <b>would a 65-year-old using a smartphone for the first time finish this screen without help?</b></p>
+
+  <h2>Five key decisions</h2>
+  <ol>
+    <li><b>Hindi first, not Hindi also.</b> Hindi is the default interface; English sits behind a visible toggle. Labels use spoken words — "कागज़" (papers), not "दस्तावेज़" (documents) — because the app should sound like the person at the help desk, not the file he is holding.</li>
+    <li><b>One fact per line, money in big type.</b> Each scheme card carries exactly one benefit line in plain words and the amount in the largest type on the card — ₹5 लाख / साल. Nothing important hides inside a paragraph, and a match is stated as a sentence ("आपके लिए सही"), never as colour alone.</li>
+    <li><b>Eligibility before details.</b> Four big tap questions — age, income, state, work — come before any form, and the result explains <i>why</i> each scheme matched. A person learns in twenty seconds whether applying is worth the trip to the block office.</li>
+    <li><b>Documents as a checklist, not a paragraph.</b> Most applications die at the document stage. So documents become a tick-off list with a progress bar, and every item says where to get it if you don't have it. The apply steps follow in the order they happen in the real world.</li>
+    <li><b>Voice search, because typing is the barrier.</b> The microphone sits inside the search box, not in a settings menu. A user who can say "मुझे किसान की योजना चाहिए" but cannot type it still gets in through the front door.</li>
+  </ol>
+
+  <div class="cols">
+    <div>
+      <h2>What was cut, and why</h2>
+      <p>No login, no account, no dashboard, no news feed, no notifications. Every one of those is a door a first-time user can fail at. The app has five screens and each does one job.</p>
+    </div>
+    <div>
+      <h2>How it would be judged a success</h2>
+      <p>Not downloads — completions. A user who starts at the home screen and reaches a ticked-off document list, without asking anyone for help, is the metric this design is built around.</p>
+    </div>
+  </div>
+
+  <div class="honest"><b>Honest note:</b> Apni Yojana is a design concept created for this challenge. The scheme names (PM-KISAN, Ayushman Bharat, PM Awas Yojana, Sukanya Samriddhi, PM Mudra) are real public government schemes, named because the brief asks for it. All benefit figures, dates and document lists shown are <b>example content written in plain words for the design</b> — they are not official figures, and the app itself says so on the detail screen. No real organisation's logo or branding is used.</div>
+
+  <div class="foot">
+    <span><b>Apni Yojana</b> · 5 screens · Hindi-first, big-type, high-contrast</span>
+    <span>Live screens: <b>index.html</b> (same folder)</span>
+  </div>
+</main>
+</body>
+</html>
